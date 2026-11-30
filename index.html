@@ -440,9 +440,7 @@
 
         minmax(0, 1fr)
 
-        minmax(0, 1.5fr)
-
-        minmax(0, .9fr);
+        minmax(0, 1.4fr);
 
       gap: 16px;
 
@@ -583,26 +581,6 @@
       color: var(--muted);
 
       flex-shrink: 0;
-
-    }
-
-    .overview-quick-actions .quick-action-grid {
-
-      display: grid;
-
-      grid-template-columns: 1fr;
-
-      gap: 10px;
-
-    }
-
-    .overview-quick-actions .quick-action {
-
-      width: 100%;
-
-      min-height: 48px;
-
-      font-size: 11px;
 
     }
 
@@ -1326,18 +1304,6 @@
 
       }
 
-      .overview-quick-actions {
-
-        grid-column: 1 / -1;
-
-      }
-
-      .overview-quick-actions .quick-action-grid {
-
-        grid-template-columns: repeat(4,minmax(0,1fr));
-
-      }
-
     }
 
     @media (max-width: 1150px) {
@@ -1357,12 +1323,6 @@
       .prediction-workspace {
 
         grid-template-columns: 1fr;
-
-      }
-
-      .overview-quick-actions .quick-action-grid {
-
-        grid-template-columns: repeat(2,minmax(0,1fr));
 
       }
 
@@ -1397,8 +1357,6 @@
       }
 
       #page-overview .three-overview-charts > .panel:last-child,
-
-      .overview-quick-actions,
 
       #page-overview .overview-insights-grid > .ml-risk-distribution-panel {
 
@@ -1445,12 +1403,6 @@
       }
 
       .overview-decision-grid .ml-overview-metrics,
-
-      .overview-quick-actions .quick-action-grid {
-
-        grid-template-columns: 1fr;
-
-      }
 
       .portal-footer {
 
@@ -2859,126 +2811,6 @@
                 Use risk indicators to guide academic monitoring
 
                 and faculty review.
-
-              </div>
-
-            </article>
-
-            <article class="panel overview-quick-actions">
-
-              <div class="panel-header">
-
-                <div class="panel-heading-content">
-
-                  <svg class="ui-icon panel-title-icon" aria-hidden="true">
-
-                    <use href="#icon-bolt"></use>
-
-                  </svg>
-
-                  <div>
-
-                    <h3>Quick Actions</h3>
-
-                    <p>Frequently used tools</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div class="quick-action-grid">
-
-                <button type="button" class="quick-action" data-go="students">
-
-                  <span>
-
-                    <svg class="ui-icon" aria-hidden="true">
-
-                      <use href="#icon-users"></use>
-
-                    </svg>
-
-                  </span>
-
-                  Student Records
-
-                  <b>→</b>
-
-                </button>
-
-                <button type="button" class="quick-action" data-go="evaluation">
-
-                  <span>
-
-                    <svg class="ui-icon" aria-hidden="true">
-
-                      <use href="#icon-star"></use>
-
-                    </svg>
-
-                  </span>
-
-                  View SETE Analysis
-
-                  <b>→</b>
-
-                </button>
-
-                <button type="button" class="quick-action" data-go="schedule">
-
-                  <span>
-
-                    <svg class="ui-icon" aria-hidden="true">
-
-                      <use href="#icon-calendar"></use>
-
-                    </svg>
-
-                  </span>
-
-                  Class Schedule
-
-                  <b>→</b>
-
-                </button>
-
-                <button type="button" class="quick-action" data-go="classes">
-
-                  <span>
-
-                    <svg class="ui-icon" aria-hidden="true">
-
-                      <use href="#icon-book"></use>
-
-                    </svg>
-
-                  </span>
-
-                  My Classes
-
-                  <b>→</b>
-
-                </button>
-
-                <button type="button" class="quick-action" data-go="prediction">
-
-                  <span>
-
-                    <svg class="ui-icon" aria-hidden="true">
-
-                      <use href="#icon-prediction"></use>
-
-                    </svg>
-
-                  </span>
-
-                  Student Prediction
-
-                  <b>→</b>
-
-                </button>
 
               </div>
 

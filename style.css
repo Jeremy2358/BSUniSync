@@ -344,7 +344,7 @@ select option{background:var(--surface);color:var(--text)}
 
 .blue{background:var(--blue)}
 
-#page-overview .overview-decision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr);gap:16px;margin-bottom:20px}
+#page-overview .overview-decision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:20px}
 
 .overview-decision-grid > .panel{min-width:0;margin:0}
 
@@ -427,18 +427,6 @@ select option{background:var(--surface);color:var(--text)}
 .ml-overview-disclaimer{margin-top:13px;padding:11px 12px;color:var(--muted);background:rgba(19,158,172,.045);border:1px solid var(--border);border-radius:8px;font-size:10px;line-height:1.65}
 
 .ml-overview-disclaimer strong{color:var(--text)}
-
-.quick-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
-.quick-action{display:flex;align-items:center;gap:10px;min-width:0;min-height:45px;padding:12px 11px;background:linear-gradient(145deg,rgba(255,255,255,.018),transparent),var(--surface-soft);border:1px solid var(--border);border-radius:8px;color:var(--text);text-align:left;font-size:11px;font-weight:600;transition:background .2s,border-color .2s}
-
-.quick-action:hover{background:var(--surface-hover);border-color:rgba(19,158,172,.4)}
-
-.quick-action span{display:inline-flex;align-items:center;color:var(--accent-text);font-size:18px;flex-shrink:0}
-
-.quick-action b{margin-left:auto;color:var(--muted)}
-
-.overview-quick-actions .panel-title-icon{color:var(--warning-text)}
 
 .overview-insights-heading{margin:27px 0 15px}
 
@@ -1104,8 +1092,6 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
 
   #page-overview .overview-kpi-grid .kpi-card{min-height:150px}
 
-  .overview-quick-actions .quick-action-grid{grid-template-columns:1fr}
-
 }
 
 @media (max-width:1500px){
@@ -1118,8 +1104,6 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
 
   #page-overview .overview-decision-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 
-  .overview-quick-actions{grid-column:1 / -1}
-
   #page-overview .overview-kpi-grid .kpi-card{min-height:145px;padding:15px 12px}
 
   .kpi-info > span{font-size:11px}
@@ -1129,10 +1113,6 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
 }
 
 @media (min-width:1151px) and (max-width:1500px){
-
-  #page-overview .overview-quick-actions{grid-column:1 / -1}
-
-  #page-overview .overview-quick-actions .quick-action-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 
   #page-overview .three-overview-charts .legend-list{width:100%}
 
@@ -1187,10 +1167,6 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
   .two-columns,.bottom-columns{grid-template-columns:1fr}
 
   #page-overview .overview-decision-grid{grid-template-columns:1fr}
-
-  #page-overview .overview-quick-actions{grid-column:auto}
-
-  #page-overview .overview-quick-actions .quick-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   #page-overview .overview-insights-grid{grid-template-columns:1fr}
 
@@ -1284,9 +1260,7 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
 
   #page-overview .three-overview-charts,#page-overview .overview-insights-grid,#page-overview .overview-decision-grid,#page-prediction .prediction-workspace{grid-template-columns:1fr;gap:15px}
 
-  #page-overview .three-overview-charts > .panel:last-child,#page-overview .overview-quick-actions,#page-overview .overview-insights-grid > .ml-risk-distribution-panel{grid-column:auto}
-
-  #page-overview .overview-quick-actions .quick-action-grid{grid-template-columns:1fr}
+  #page-overview .three-overview-charts > .panel:last-child,#page-overview .overview-insights-grid > .ml-risk-distribution-panel{grid-column:auto}
 
   #page-overview .three-overview-charts .chart-wrap{height:250px;min-height:250px}
 
@@ -1391,8 +1365,6 @@ body.light-theme .brand,body.light-theme .brand-logo{background:transparent;box-
   .standing-summary-card strong{font-size:21px}
 
   .standing-summary-icon{width:31px;height:31px}
-
-  .quick-action-grid{grid-template-columns:1fr}
 
   .donut-layout{flex-direction:column}
 
