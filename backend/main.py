@@ -3,6 +3,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,9 +14,9 @@ from pydantic import BaseModel, Field
 # BSUNISYNC - STUDENT RISK PREDICTION API
 # ==========================================
 
-API_VERSION = "1.4.0"
+API_VERSION = "1.5.0"
 
-MODEL_NAME = "Decision Tree Classifier"
+MODEL_NAME = "Random Forest Classifier"
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -28,7 +29,7 @@ MAX_BATCH_SIZE = 1000
 MODEL_DISCLAIMER = (
     "This model uses synthetic training data. "
     "Predictions are for demonstration and academic "
-    "decision support only. Scores reflect synthetic screening labels, "
+    "decision support only. Scores estimate risk under assumed synthetic multifactor labels, "
     "not calibrated probabilities of actual student outcomes. Predictions must not replace "
     "faculty judgment or institutional academic review."
 )
@@ -50,6 +51,12 @@ if not FEATURES_PATH.exists():
 
 
 model = joblib.load(MODEL_PATH)
+
+if not isinstance(model, RandomForestClassifier):
+    raise RuntimeError("v1.5.0 requires the updated Random Forest model. Replace all three backend files together.")
+
+# Limit prediction parallelism for the deployed service.
+model.n_jobs = 1
 
 features = list(joblib.load(FEATURES_PATH))
 
@@ -87,10 +94,9 @@ if list(getattr(model, "feature_names_in_", [])) != features:
 
 model_classes = list(model.classes_)
 
-if "At Risk" not in model_classes:
+if set(model_classes) != {"At Risk", "Not At Risk"}:
     raise RuntimeError(
-        "The trained model does not contain "
-        "the required 'At Risk' classification."
+        "The trained model must contain At Risk and Not At Risk classes."
     )
 
 risk_index = model_classes.index("At Risk")
@@ -316,13 +322,11 @@ def generate_batch_predictions(
             students
         )
 
-        predictions = model.predict(
-            student_input
-        )
-
-        probabilities = model.predict_proba(
-            student_input
-        )
+        probabilities = model.predict_proba(student_input)
+        predictions = [
+            "At Risk" if row[risk_index] >= 0.5 else "Not At Risk"
+            for row in probabilities
+        ]
 
         results = []
 
@@ -395,7 +399,9 @@ def home():
 
         "version": API_VERSION,
 
-        "training_data": "Synthetic demonstration data",
+        "training_data": "Synthetic multifactor demonstration data",
+        "classification_threshold": 0.5,
+        "score_interpretation": "Synthetic risk estimate; not a validated real-world probability",
 
         "prediction_classes": [
             str(item)
@@ -429,7 +435,9 @@ def health_check():
 
         "features": features,
 
-        "maximum_batch_size": MAX_BATCH_SIZE
+        "maximum_batch_size": MAX_BATCH_SIZE,
+        "classification_threshold": 0.5,
+        "score_interpretation": "Synthetic risk estimate"
     }
 
 

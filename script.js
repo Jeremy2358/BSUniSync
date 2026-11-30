@@ -1200,7 +1200,7 @@ function openKPIDetails(type) {
 
     explanation = recordMode === "faculty"
 
-      ? "Students identified by the Decision Tree model as potentially requiring academic support."
+      ? "Students identified by the Random Forest model as potentially requiring academic support."
 
       : "Students with a GWA above 2.75. Machine learning classifications are presented separately.";
 
@@ -2148,7 +2148,7 @@ function getMLBadge(student) {
 
     <small class="ml-score">
 
-      ${escapeHTML(student.mlScoreLabel || "Model Score")}:
+      ${escapeHTML((student.mlScoreLabel || "Model Score") === "At-risk Probability" ? "Synthetic Risk Score" : (student.mlScoreLabel || "Model Score"))}:
 
       ${formatScore(student.mlScore)}
 
@@ -3154,7 +3154,7 @@ function showDuplicateRecordWarning(existingStudent) {
 
       ${detailCell("Existing Prediction",existingStudent.mlPrediction)}
 
-      ${detailCell(existingStudent.mlScoreLabel || "Model Score",formatScore(existingStudent.mlScore))}
+      ${detailCell(existingStudent.mlScoreLabel === "At-risk Probability" ? "Synthetic Risk Score" : (existingStudent.mlScoreLabel || "Model Score"),formatScore(existingStudent.mlScore))}
 
       ${detailCell("Current GWA",Number(existingStudent.gwa).toFixed(2))}
 
@@ -3504,7 +3504,7 @@ function renderPredictionLoading(isUpdate = false) {
 
       </strong>
 
-      <p>The Decision Tree model is evaluating the student's academic indicators.</p>
+      <p>The Random Forest model is evaluating the student's academic indicators.</p>
 
       ${isUpdate ? `
 
@@ -3878,7 +3878,7 @@ function renderPredictionResult(record) {
 
         <span class="prediction-result-score-label">
 
-          ${escapeHTML(record.mlScoreLabel)}
+          ${escapeHTML((record.mlScoreLabel) === "At-risk Probability" ? "Synthetic Risk Score" : (record.mlScoreLabel))}
 
         </span>
 
@@ -3958,7 +3958,7 @@ function renderPredictionResult(record) {
 
       ${predictionDetail("Assessment Date",formatDate(record.predictionDate))}
 
-      ${predictionDetail("Assessment Method","Decision Tree")}
+      ${predictionDetail("Assessment Method","Random Forest")}
 
       ${predictionDetail("Record Action",record.recordAction || "New Record")}
 
@@ -4116,7 +4116,7 @@ function renderPredictionHistory() {
 
         <strong>${formatScore(record.mlScore)}</strong>
 
-        <small class="ml-score">${escapeHTML(record.mlScoreLabel)}</small>
+        <small class="ml-score">${escapeHTML((record.mlScoreLabel) === "At-risk Probability" ? "Synthetic Risk Score" : (record.mlScoreLabel))}</small>
 
       </td>
 
